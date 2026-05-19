@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>PROTOCOL-13</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #000; color: #fff; font-family: 'Courier New', Courier, monospace; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+        #app { width: 100%; max-width: 400px; padding: 20px; text-align: center; }
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        h1 { font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 40px; color: #555; }
+        .quote { font-size: 1.5rem; line-height: 1.4; margin-bottom: 50px; font-weight: bold; }
+        .btn { background: #fff; color: #000; border: none; padding: 15px 30px; font-size: 1.1rem; font-family: inherit; font-weight: bold; cursor: pointer; text-transform: uppercase; width: 100%; margin-top: 20px; transition: 0.2s; }
+        .btn:active { background: #ccc; }
+        .btn-outline { background: transparent; color: #fff; border: 1px solid #555; }
+        input[type="text"] { width: 100%; background: transparent; border: none; border-bottom: 2px solid #555; color: #fff; font-size: 1.2rem; font-family: inherit; padding: 10px 0; text-align: center; outline: none; margin-bottom: 30px; }
+        input[type="text"]::placeholder { color: #555; }
+        .task-display { font-size: 1.8rem; border: 1px solid #333; padding: 30px 10px; margin: 30px 0; word-wrap: break-word; }
+        .status { font-size: 0.9rem; color: #888; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .watermark { font-size: 0.8rem; color: #444; margin-top: 50px; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+    <div id="app" class="fade-in">
+        <div id="screen-start">
+            <h1>PROTOCOL-13</h1>
+            <div id="quote-text" class="quote"></div>
+            <button class="btn" onclick="goToInput()">Принять протокол</button>
+        </div>
+
+        <div id="screen-input" class="hidden">
+            <h1>ВЕКТОР НА СЕГОДНЯ</h1>
+            <input type="text" id="task-input" placeholder="Что ты заберешь у системы?" autocomplete="off">
+            <button class="btn" onclick="startProtocol()">Зафиксировать</button>
+        </div>
+
+        <div id="screen-active" class="hidden">
+            <h1>LOG-13</h1>
+            <div id="active-task" class="task-display"></div>
+            <div id="status-text" class="status">СТАТУС: В ФОКУСЕ</div>
+            <button id="btn-complete" class="btn" onclick="completeProtocol()">Завершить день</button>
+            <div class="watermark">PROTOCOL-13 // SYSTEM OVERRIDE</div>
+        </div>
+    </div>
+
+    <script>
+        // База твоих цитат (будет выдавать случайную при каждом входе)
+        const quotes = [
+            "Твой график — это не оправдание. Это фильтр.",
+            "В мире шума побеждает тот, кто умеет фокусироваться.",
+            "Ты устаешь не от работы. Ты устаешь жить по чужому плану.",
+            "Рутина ломает слабых. Из сильных она делает мастеров.",
+            "Смена закончится. Твой прогресс останется."
+        ];
+
+        document.getElementById('quote-text').innerText = quotes[Math.floor(Math.random() * quotes.length)];
+
+        function goToInput() {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-input').classList.remove('hidden');
+        }
+
+        function startProtocol() {
+            const task = document.getElementById('task-input').value.trim();
+            if(!task) return alert("Введи цель. Пустых смен не бывает.");
+            
+            document.getElementById('active-task').innerText = task;
+            document.getElementById('screen-input').classList.add('hidden');
+            document.getElementById('screen-active').classList.remove('hidden');
+        }
+
+        function completeProtocol() {
+            document.getElementById('status-text').innerText = "СТАТУС: ПРОТОКОЛ ВЫПОЛНЕН";
+            document.getElementById('status-text').style.color = "#fff";
+            const btn = document.getElementById('btn-complete');
+            btn.innerText = "Сделать скриншот для Сторис";
+            btn.classList.add('btn-outline');
+            btn.onclick = () => alert("Просто сделай снимок экрана. Черный фон и твоя цель — идеальный визуал для отчета.");
+        }
+    </script>
+</body>
+</html>
